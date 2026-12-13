@@ -1,5 +1,9 @@
+
+const fields = ["name", "email", "department"];
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 const validateEmployee = (req, res, next) => {
-    const { email, name, department } = req.body;
+    const { email, name, department } = req.body || {};
 
     if (!email || !name || !department) {
         return res.status(400).json({
